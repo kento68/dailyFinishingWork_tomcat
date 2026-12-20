@@ -1,0 +1,3065 @@
+/*
+ * アプリ共通スタイル。
+ * 画面種別に関係なく使う土台（ヘッダー、フッター、タイトル、フォーム枠、入力欄、ボタン）を集約する。
+ */
+
+/* ==================================================
+   0. 全体リセット
+================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   1. 画面全体
+   ※ 固定ヘッダー・固定フッター分の余白を確保する
+================================================== */
+body {
+    /* 固定ヘッダーに本文が隠れないよう、上側にヘッダー分の余白を確保する。 */
+    margin-top: 50px;
+    /* 固定フッターにボタンや入力欄が重ならないよう、下側に余白を確保する。 */
+    margin-bottom: 60px;
+    /* 各画面の背景色を白に統一し、帳票・一覧の読みやすさを優先する。 */
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 15px;
+}
+
+/* ==================================================
+   2. ヘッダー・フッター共通
+================================================== */
+header,
+footer {
+    /* 各JSPで同じヘッダー/フッターを固定表示するため、画面幅いっぱいに広げる。 */
+    width: 100%;
+    position: fixed;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+header {
+    /* ヘッダーは画面上部に固定し、ログインユーザー表示を常に確認できるようにする。 */
+    top: 0;
+    background: #000000;
+    border-bottom: 5px solid #37a29B;
+    color: #ffffff;
+}
+
+footer {
+    /* フッターは画面下部に固定し、戻るリンクなどの操作位置を統一する。 */
+    bottom: 0;
+    margin: 0;
+    background: #000000;
+    border-top: 5px solid #37a29B;
+    color: #ffffff;
+}
+
+header ul,
+footer ul {
+    /* メニュー項目とログインユーザー表示を横並びにする。 */
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+header li a,
+footer li a {
+    display: inline-block;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+header li a:hover,
+footer li a:hover {
+    background: #37a29B;
+    border-radius: 5px 10px 0 0;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+header li.contact,
+footer li.contact {
+    /* ログインユーザー表示を右端へ寄せる。 */
+    margin-left: auto;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* ==================================================
+   3. メインコンテナ
+================================================== */
+.container,
+.list-page-container,
+.container-fluid.list-page-container {
+    /* 一覧・フォームで同じ横幅ルールを使い、画面ごとの余白差を減らす。 */
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 5px 24px 80px 24px;
+}
+
+/* ==================================================
+   4. 画面タイトル
+================================================== */
+.list-page-title,
+h4.list-page-title {
+    /* 画面タイトルは全画面で同じ強調表現にし、現在画面を認識しやすくする。 */
+    margin: 5px 0 16px 0;
+    padding: 9px 15px;
+    color: #ffffff;
+    background-color: #37a29B;
+    border-left: 8px solid #1f6f6a;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.list-page-title::before,
+h4.list-page-title::before {
+    content: "■";
+    margin-right: 8px;
+    /* 一覧とAnalysisで本文フォントが異なっても、タイトル記号の大きさを揃える。 */
+    font-family: Meiryo, sans-serif;
+    font-size: 20px;
+}
+
+/* ==================================================
+   5. メッセージ表示
+================================================== */
+.alert {
+    /* 登録・更新・削除後のメッセージが本文と詰まりすぎないよう余白を取る。 */
+    margin-top: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.custom-alert-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.custom-alert-text {
+    font-weight: bold;
+}
+
+/* ==================================================
+   6. フォーム枠
+================================================== */
+.form-row {
+    /* Bootstrapの行間を少し詰め、フォーム入力項目を一覧しやすくする。 */
+    margin-bottom: 8px;
+}
+
+.form-group {
+    /* 各入力項目の下に一定の余白を取り、ラベルと次項目が詰まらないようにする。 */
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    /* ラベルを太字にし、入力欄名を現場作業者がすぐ確認できるようにする。 */
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+fieldset.form-frame {
+    /* 入力ブロックを帳票単位で囲み、現場作業者が入力範囲を把握しやすくする。 */
+    width: 100%;
+    border: 3px solid #37a29B !important;
+    border-radius: 14px;
+    padding: 28px 24px 20px 24px;
+    margin: 30px 0;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+fieldset.form-frame legend {
+    /* fieldset見出しは背景色付きにして、入力セクションの区切りを明確にする。 */
+    display: inline-block;
+    width: auto !important;
+    padding: 8px 22px;
+    margin-left: 10px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    background: #37a29B;
+    border: 2px solid #37a29B;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.frame-note {
+    /* セクションの補足説明。左罫線で本文入力欄と区別する。 */
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    color: #333333;
+    background: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#Form .workinghours-field {
+    /* 日勤夜勤区分はdailyMoldingWorkと同じく、ラベルと選択欄を分けて必須項目として強調する。 */
+    display: block !important;
+    width: 100% !important;
+    margin: 4px 0 18px 0 !important;
+}
+
+#Form .workinghours-title {
+    /* 画像指定に合わせ、項目名と必須表示を入力枠の上に配置する。 */
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    color: #000000 !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    line-height: 1.4 !important;
+}
+
+#Form .workinghours-required {
+    /* 必須表示はdailyMoldingWorkと同じく赤字で目立たせる。 */
+    color: #ff0000 !important;
+    font-weight: bold !important;
+}
+
+#Form .workinghours-choice-box {
+    /* タブレットでも押しやすいよう、横長の薄い背景内にラジオボタンを配置する。 */
+    display: flex !important;
+    align-items: center !important;
+    width: 220px !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 8px 16px !important;
+    background-color: #eef7f6 !important;
+    border: 0 !important;
+    border-left: 5px solid #37a29B !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+}
+
+#Form .workinghours-choice-box .form-check-inline {
+    /* 日勤/夜勤の選択肢同士に適度な間隔を取り、タップミスを防ぐ。 */
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 20px 0 0 !important;
+    padding: 0 !important;
+}
+
+#Form .workinghours-choice-box .form-check-label {
+    /* ラジオの文字を小さくしすぎず、現場端末で読み取りやすくする。 */
+    margin: 0 0 0 4px !important;
+    color: #000000 !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    line-height: 1.2 !important;
+}
+
+#Form .workinghours-choice-box .form-check-input {
+    /* Bootstrapや端末差による余白崩れを避け、画像と同じ小さめのラジオ配置にする。 */
+    position: static !important;
+    margin: 0 !important;
+}
+
+/* ==================================================
+   7. 入力欄共通
+================================================== */
+.form-control {
+    /* Bootstrap標準の入力欄に、アプリ共通の角丸と枠線を統一適用する。 */
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-control:focus {
+    /* 入力中の欄を色で示し、タブレット操作時の入力位置を分かりやすくする。 */
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.2rem rgba(55, 162, 155, 0.25);
+}
+
+input[readonly] {
+    /* 自動計算や参照専用項目は背景色を変え、編集不可であることを示す。 */
+    background-color: #f1f1f1;
+    color: #333333;
+}
+
+input:disabled,
+select:disabled {
+    /* 権限や状態により操作できない項目は、readonlyより弱い灰色で無効状態を示す。 */
+    background-color: #e9ecef;
+    color: #777777;
+}
+
+/* ==================================================
+   8. 必須ラベル
+================================================== */
+.required-label::after {
+    /* 必須項目はラベル横に統一表示し、画面ごとの位置ズレを抑える。 */
+    content: "【必須】";
+    color: red;
+    font-weight: bold;
+}
+
+.required-label_vn::after {
+    content: "【Cần thiết】";
+    color: red;
+    font-weight: bold;
+}
+
+label.required-label,
+label.required-label_vn {
+    /* ラベル文字数に左右されず、必須表示の開始位置を揃える。 */
+    display: inline-grid;
+    grid-template-columns: minmax(120px, max-content) auto;
+    align-items: center;
+    column-gap: 8px;
+}
+
+label.required-label::after,
+label.required-label_vn::after {
+    justify-self: start;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   9. ボタン共通
+================================================== */
+.button-area {
+    /* 登録・更新・戻るなどの主要ボタンを中央にまとめる。 */
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.button {
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+.custom-btn,
+.button-area .btn {
+    /* Bootstrapボタンの高さ・幅を統一し、画面ごとのボタンサイズ差を減らす。 */
+    height: 38px !important;
+    min-width: 110px !important;
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 5px;
+    line-height: 1 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+.btn-draft {
+    /* 一時保存は登録と意味が違うため、注意色で区別する。 */
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000000;
+    font-weight: bold;
+}
+
+.btn-draft:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    color: #000000;
+}
+
+#toggle-language-btn {
+    /* 翻訳ボタンはヘッダー内の操作ボタンとして表示し、dailyMoldingWorkと同じく青系で区別する。 */
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #ffffff !important;
+    margin-left: 10px !important;
+}
+
+#toggle-language-btn:hover,
+#toggle-language-btn:focus {
+    /* タブレット操作時も押下対象が分かるよう、hover/focusで少し濃い青へ変える。 */
+    background-color: #0069d9 !important;
+    border-color: #0062cc !important;
+    color: #ffffff !important;
+}
+
+#toggle-language-btn .translation-label {
+    /* アイコンと文言が詰まって見えないよう、最小限の余白を確保する。 */
+    margin-left: 5px;
+}
+
+#toggle-font-size-btn {
+    /* 文字サイズ切替はフォーム入力補助のため、翻訳ボタンと並ぶヘッダー操作として表示する。 */
+    font-weight: bold !important;
+}
+
+.font-size-control-item {
+    /* 翻訳ボタンと文字サイズ切替ボタンが詰まらないよう、ヘッダー項目側で間隔を確保する。 */
+    margin-left: 18px;
+}
+
+#toggle-font-size-btn i {
+    /* アイコンと文言が詰まらないよう、翻訳ボタンと同じ余白感にする。 */
+    margin-right: 5px;
+}
+
+/* ==================================================
+   9-1. 仕上げ日報フォーム 文字サイズ拡大
+   対象：baseworkgform.jsp の Form 内
+   目的：タブレット端末で項目文字を確認しやすくする
+   注意：現状表示を標準とし、ボタン押下時だけ約1.3倍へ拡大する
+================================================== */
+#Form.form-font-large fieldset.form-frame legend,
+#Form.form-font-large fieldset.form-frame label,
+#Form.form-font-large .frame-note,
+#Form.form-font-large .workdetails-code-note,
+#Form.form-font-large .preparation-table th,
+#Form.form-font-large .preparation-table td,
+#Form.form-font-large .preparation-table .defect-pair-label,
+#Form.form-font-large .finishing-report-table th,
+#Form.form-font-large .finishing-report-table td,
+#Form.form-font-large .finishing-report-table .translate-data-label,
+#Form.form-font-large .finishing-report-table .defect-pair-label,
+#Form.form-font-large .form-control {
+    font-size: 130% !important;
+}
+
+#Form.form-font-large .preparation-table .workdetails-select {
+    /* 作業内容記号は縦幅だけ大きくし、列幅は既存帳票レイアウトを優先する。 */
+    font-size: 15px !important;
+}
+
+#Form.form-font-large .stamp-title,
+#Form.form-font-large .stamp-display {
+    /* 承認欄もフォーム項目として読めるよう、文字拡大に追従させる。 */
+    font-size: 130% !important;
+}
+
+#Form.form-font-large .finishing-report-table {
+    /* 項目文字を拡大した時に、列内の文字詰まりを抑えるためテーブル幅を少し広げる。 */
+    min-width: 2200px;
+}
+
+/* ==================================================
+   10. スマホ・タブレット共通調整
+================================================== */
+@media screen and (max-width: 768px) {
+    /* タブレット・小型画面では横余白を減らし、入力欄の表示領域を確保する。 */
+    .container,
+    .list-page-container,
+    .container-fluid.list-page-container {
+        padding: 15px 10px 80px 10px;
+    }
+
+    .list-page-title {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+
+    fieldset.form-frame {
+        padding: 24px 14px 18px 14px;
+    }
+
+    fieldset.form-frame legend {
+        font-size: 17px;
+        padding: 6px 18px;
+    }
+
+    .button-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .custom-btn,
+    .button-area .btn {
+        width: 160px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    /* スマホ幅だけフォーム項目を縦並びにし、タブレットではBootstrapの横並びを維持する。 */
+    .form-row {
+        display: block;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}
+
+/* ==================================================
+   一覧画面スタイル
+   目的：旧 list-common.css の内容を app-common.css へ集約する
+================================================== */
+/*
+ * 一覧画面専用スタイル。
+ * app-common.css にない、検索エリア、一覧操作ボタン、一覧テーブルだけを定義する。
+ */
+
+/* ==================================================
+   1. 検索エリア
+================================================== */
+.search-area {
+    /* 検索条件エリアを一覧表から分離し、検索操作の場所を分かりやすくする。 */
+    margin-top: 20px;
+    margin-bottom: 15px;
+    padding: 15px 18px;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+}
+
+.search-area form {
+    /* 検索入力欄と検索ボタンを横並びにし、一覧上部で素早く操作できるようにする。 */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input {
+    /* 長い品番・名前・手配番号でも入力しやすいよう、検索欄は広めに取る。 */
+    width: 520px !important;
+    max-width: 100%;
+    height: 38px;
+    font-size: 15px;
+}
+
+.search-btn {
+    /* 検索ボタンの高さを入力欄と揃え、操作行の見た目を安定させる。 */
+    min-width: 110px;
+    height: 38px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.page-size-label {
+    /* dailyMoldingWork と同じく、検索欄の右側で表示件数選択の意味を明示する。 */
+    margin: 0 4px 0 8px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.page-size-select {
+    /* dailyMoldingWork と同じ幅で、25/50/100件の切替欄をコンパクトに表示する。 */
+    width: 96px !important;
+    min-width: 96px;
+}
+
+.pagination-area {
+    /* dailyMoldingWork と同じく、一覧下部の中央に前後ボタンと状態表示を並べる。 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 8px 0;
+}
+
+.pagination-status {
+    /* 「表示件数 25件 / 1 / nページ（全n件）」をボタンと同じ高さで表示する。 */
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 10px;
+    color: #333333;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pagination-btn {
+    min-width: 48px;
+    font-weight: bold;
+}
+
+/* ==================================================
+   2. 一覧操作ボタンエリア
+================================================== */
+.list-button-area {
+    /* 新規作成、更新、CSV、削除などの一覧操作を一箇所にまとめる。 */
+    width: 100%;
+    margin: 20px 0 15px 0 !important;
+    padding: 12px 16px !important;
+    background-color: #f8f9fa;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+}
+
+.list-button-row,
+.list-button-left,
+.list-button-right {
+    /* 権限や画面幅でボタン数が変わっても自然に折り返せるようにする。 */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.selected-button-row {
+    border-top: none;
+}
+
+.list-action-btn,
+.list-button-area .btn {
+    /* 一覧内の操作ボタンは同じ高さ・幅にし、連続操作時の押し間違いを減らす。 */
+    height: 38px !important;
+    min-width: 130px !important;
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 5px;
+    line-height: 1 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+.list-action-btn i,
+.list-button-area .btn i {
+    /* アイコンと文字の間隔を固定し、ボタン内の視認性を保つ。 */
+    margin-right: 5px !important;
+    line-height: 1 !important;
+    font-size: 15px !important;
+}
+
+/* ==================================================
+   3. 一覧テーブル共通
+================================================== */
+.list-table-wrap {
+    /* 横に長い一覧でも画面全体を崩さず、テーブル部分だけ横スクロールさせる。 */
+    width: 100%;
+    overflow-x: auto;
+}
+
+.list-table,
+.product-component-list-table {
+    /* 一覧表は列数が多いため、最低幅を確保してセル内容の潰れを防ぐ。 */
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 15px;
+}
+
+.list-table th,
+.list-table td,
+.product-component-list-table th,
+.product-component-list-table td {
+    /* 一覧セルの余白と罫線を統一し、各マスタ一覧で読み方を揃える。 */
+    border: 1px solid #cccccc;
+    padding: 8px 10px;
+    vertical-align: middle;
+}
+
+.list-table thead th,
+.product-component-list-table thead th {
+    /* 見出し行は背景色を付け、データ行との区別を明確にする。 */
+    text-align: center;
+    vertical-align: middle;
+    background-color: #e6f3f8;
+    color: #000000;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.list-table tbody td,
+.product-component-list-table tbody td {
+    background-color: #ffffff;
+}
+
+.list-table tbody tr:nth-child(even) td,
+.product-component-list-table tbody tr:nth-child(even) td {
+    /* 偶数行を薄く色分けし、横長表で行を追いやすくする。 */
+    background-color: #f8f9fa;
+}
+
+.list-table tbody tr:hover td,
+.product-component-list-table tbody tr:hover td {
+    /* マウス操作時に対象行を確認しやすくする。 */
+    background-color: #eef7f6;
+}
+
+/* ==================================================
+   4. 一覧テーブル補助セル
+================================================== */
+.check-cell,
+.select-cell {
+    /* 一括操作用チェックボックス列は細く固定し、データ列の幅を確保する。 */
+    width: 60px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.check-cell input[type="checkbox"],
+.select-cell input[type="checkbox"] {
+    transform: scale(1.15);
+}
+
+.component-cell {
+    /* 製品情報マスタ一覧の品番・品名表示は文字数が長くなるため、最低幅を確保する。 */
+    min-width: 160px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.component-partnumber {
+    font-weight: bold;
+    color: #000000;
+}
+
+.component-productname {
+    color: #333333;
+}
+
+.component-quantity {
+    color: #555555;
+    font-size: 14px;
+}
+
+.operation-cell {
+    /* 行単位の更新・削除・CSVボタンを配置する操作列。折り返しで崩れない幅にする。 */
+    width: 160px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.operation-cell .btn {
+    margin: 2px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.no-data-message {
+    /* 検索結果や一覧データがない場合の案内を、通常メッセージと同じ見た目にする。 */
+    margin-top: 20px;
+    padding: 14px 18px;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ==================================================
+   5. スマホ・タブレット調整
+================================================== */
+@media screen and (max-width: 768px) {
+    /* 小型画面では検索欄とボタンを縦積みにし、押しやすさを優先する。 */
+    .search-input {
+        width: 100% !important;
+    }
+
+    .search-area form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .page-size-label,
+    .pagination-status {
+        justify-content: center;
+        white-space: normal;
+    }
+
+    .page-size-select {
+        width: 100% !important;
+    }
+
+    .list-button-area {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .list-button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .list-action-btn,
+    .list-button-area .btn {
+        width: 100%;
+    }
+}
+
+/* ==================================================
+   日報フォーム帳票スタイル
+   目的：旧 form-common.css の内容を app-common.css へ集約する
+================================================== */
+/*
+ * 仕上げ日報フォーム専用スタイル。
+ * 共通の画面土台は app-common.css に集約し、ここでは日報フォーム固有の帳票UIだけを定義する。
+ */
+/* ==================================================
+   12. ラジオボタン・〇✕判定
+================================================== */
+.radio-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 15px;
+}
+
+.radio-inline input[type="radio"] {
+    transform: scale(1.2);
+}
+
+.judgement-area {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.judgement-label {
+    cursor: pointer;
+}
+
+.judgement-label input[type="radio"] {
+    display: none;
+}
+
+.judgement-label span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 2px solid #cccccc;
+    border-radius: 50%;
+    background-color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.judgement-label.ok span {
+    color: #008000;
+}
+
+.judgement-label.ng span {
+    color: #cc0000;
+}
+
+.judgement-label.ok input[type="radio"]:checked + span {
+    color: #ffffff;
+    background-color: #008000;
+    border-color: #008000;
+}
+
+.judgement-label.ng input[type="radio"]:checked + span {
+    color: #ffffff;
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+
+/* ==================================================
+   13. ハンコ枠
+================================================== */
+.stamp-area {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.stamp-area + fieldset.form-frame {
+    margin-top: 0 !important;
+}
+
+.stamp-box {
+    width: 95px;
+    height: 105px;
+    border: 2px solid #333333;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+}
+
+.stamp-title {
+    height: 28px;
+    line-height: 28px;
+    border-bottom: 1px solid #333333;
+    background-color: #f1fbfa;
+    font-size: 14px;
+}
+
+.stamp-body {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stamp-input {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #cc0000;
+    border-radius: 50%;
+    color: #cc0000;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    outline: none;
+    padding: 0;
+}
+
+.stamp-input::placeholder {
+    color: #cc0000;
+    opacity: 0.45;
+}
+
+.stamp-input:focus {
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.15);
+}
+
+.stamp-input.stamped {
+    border: 3px double #cc0000;
+    font-family: serif;
+    letter-spacing: 1px;
+}
+
+.stamp-body > select.stamp-select-input {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 95px !important;
+    height: 62px !important;
+    min-width: 95px !important;
+    max-width: 95px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    opacity: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    cursor: pointer;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3;
+}
+
+.stamp-body > select.stamp-select-input option,
+.mini-stamp-body > select.mini-stamp-select-input option {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    font-size: 14px !important;
+}
+
+.stamp-display {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #cc0000 !important;
+    border-radius: 50% !important;
+    color: #cc0000 !important;
+    background-color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 1.05;
+    padding: 5px;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 0 1px rgba(204, 0, 0, 0.35);
+    position: relative;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stamp-display:empty::before {
+    content: "印";
+    opacity: 0.45;
+    color: #cc0000;
+}
+
+.stamp-display.stamped {
+    border: 3px double #cc0000 !important;
+    color: #cc0000 !important;
+    font-family: serif;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   14. 小型ハンコ枠
+================================================== */
+.mini-stamp-box {
+    width: 90px;
+    height: 95px;
+    border: 2px solid #333333;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+}
+
+.mini-stamp-title {
+    height: 26px;
+    line-height: 26px;
+    border-bottom: 1px solid #333333;
+    background-color: #f1fbfa;
+    font-size: 13px;
+}
+
+.mini-stamp-body {
+    height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.mini-stamp-input {
+    width: 56px;
+    height: 56px;
+    border: 2px solid #cc0000;
+    border-radius: 50%;
+    color: #cc0000;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    outline: none;
+    padding: 0;
+}
+
+.mini-stamp-input::placeholder {
+    color: #cc0000;
+    opacity: 0.45;
+}
+
+.mini-stamp-input:focus {
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.15);
+}
+
+.mini-stamp-input.stamped {
+    border: 3px double #cc0000;
+    font-family: serif;
+    letter-spacing: 1px;
+}
+
+.mini-stamp-body > select.mini-stamp-select-input {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 90px !important;
+    height: 56px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    opacity: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    cursor: pointer;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3;
+}
+
+.mini-stamp-display {
+    width: 56px;
+    height: 56px;
+    border: 2px solid #cc0000 !important;
+    border-radius: 50% !important;
+    color: #cc0000 !important;
+    background-color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 9px;
+    line-height: 1.05;
+    padding: 5px;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 0 1px rgba(204, 0, 0, 0.35);
+    position: relative;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mini-stamp-display:empty::before {
+    content: "印";
+    opacity: 0.45;
+    color: #cc0000;
+}
+
+.mini-stamp-display.stamped {
+    border: 3px double #cc0000 !important;
+    color: #cc0000 !important;
+    font-family: serif;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   15. 点検内容表示欄
+================================================== */
+.inspection-note-box {
+    margin: 0 0 20px 0;
+    border: 2px solid #37a29B;
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.inspection-note-title {
+    padding: 8px 12px;
+    background-color: #37a29B;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.inspection-note-text {
+    padding: 12px 14px;
+    background-color: #f1fbfa;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   16. 記入タイミング表示ボックス
+================================================== */
+.timing-box {
+    margin: 0 0 20px 0;
+    border: 2px solid #37a29B;
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.timing-title {
+    padding: 8px 12px;
+    background-color: #37a29B;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.timing-row {
+    display: flex;
+    border-top: 1px solid #d6e9e7;
+}
+
+.timing-item {
+    width: 160px;
+    padding: 8px 12px;
+    background-color: #f1fbfa;
+    font-weight: bold;
+    border-right: 1px solid #d6e9e7;
+}
+
+.timing-detail {
+    flex: 1;
+    padding: 8px 12px;
+    color: #333333;
+}
+
+
+/* ==================================================
+   17. 横型帳票テーブル共通
+   対象：旧帳票互換の横型入力テーブル
+================================================== */
+.preparation-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.preparation-table,
+.assembly-defect-table,
+.workcompletion-table {
+    width: 100%;
+    min-width: 1600px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+}
+
+.preparation-table th,
+.preparation-table td,
+.assembly-defect-table th,
+.assembly-defect-table td,
+.workcompletion-table th,
+.workcompletion-table td {
+    border: 1px solid #333333;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* 列幅を④⑤⑥で統一 */
+.preparation-table .col-side,
+.assembly-defect-table .col-side,
+.workcompletion-table .col-side {
+    width: 45px;
+}
+
+.preparation-table .col-group,
+.assembly-defect-table .col-group,
+.workcompletion-table .col-group {
+    width: 85px;
+}
+
+.preparation-table .col-row-title,
+.assembly-defect-table .col-row-title,
+.workcompletion-table .col-row-title {
+    width: 120px;
+}
+
+.preparation-table .col-item,
+.assembly-defect-table .col-item,
+.workcompletion-table .col-item {
+    width: 170px;
+}
+
+.preparation-table .col-timing,
+.assembly-defect-table .col-timing,
+.workcompletion-table .col-timing {
+    width: 260px;
+}
+
+/* テーブル内入力欄共通 */
+.preparation-table .table-input,
+.assembly-defect-table .table-input,
+.workcompletion-table .table-input {
+    width: 100%;
+    height: 34px;
+    padding: 4px 6px;
+    font-size: 13px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+/* ==================================================
+   17-1. 仕上げ日報：添付資料形式の作業日報テーブル
+   対象：baseworkgform.jsp ②仕上げ明細
+   目的：作業内容A～Fを行として扱い、品番・品名・成形日・数量・不良内容を1行で確認できるようにする
+================================================== */
+.finishing-report-table {
+    min-width: 1930px;
+}
+
+.finishing-report-table .col-side {
+    width: 72px;
+}
+
+.finishing-report-table .finishing-col-worker {
+    width: 150px;
+}
+
+.finishing-report-table .finishing-col-partnumber {
+    width: 185px;
+}
+
+.finishing-report-table .finishing-partnumber-cell {
+    /*
+     * 品番は頭文字検索欄と既存selectを縦に並べる。
+     * 保存対象はselectのまま維持し、検索欄追加によるServlet側の配列受信順変更を防ぐ。
+     * 検索欄とリストはセル内で中央寄せにし、タブレット操作時の視線移動を少なくする。
+     */
+    vertical-align: top;
+    text-align: center;
+}
+
+.finishing-report-table .partnumber-search-input {
+    /*
+     * 検索欄は候補絞り込み専用。
+     * 既存リストとの対応が分かるようselectの上段に置き、タブレットでも押し間違いにくい高さにする。
+     */
+    display: block;
+    width: 92%;
+    margin: 0 auto 4px auto;
+    height: 30px;
+    font-size: 12px;
+}
+
+.finishing-report-table .finishing-partnumber {
+    /*
+     * 品番リストも検索欄と同じ幅で中央寄せし、上下の入力位置をそろえる。
+     * name属性や選択値は変更せず、見た目の位置だけを調整する。
+     */
+    display: block;
+    width: 92%;
+    margin: 0 auto;
+    /* 品番は先頭から比較しやすいよう、選択後の文字と候補一覧を左揃えにする。 */
+    text-align: left;
+    text-align-last: left;
+}
+
+.finishing-report-table .finishing-partnumber option {
+    /* 動的に絞り込まれた候補にも同じ文字揃えを適用する。 */
+    text-align: left;
+}
+
+.finishing-report-table .finishing-col-productname {
+    width: 260px;
+}
+
+.finishing-report-table .finishing-col-date {
+    width: 135px;
+}
+
+.finishing-report-table .finishing-col-quantity {
+    width: 105px;
+}
+
+.finishing-report-table .finishing-col-defect {
+    width: 610px;
+}
+
+.finishing-report-table .finishing-col-time {
+    width: 105px;
+}
+
+.preparation-table.finishing-report-table .side-title {
+    /* 共通の準備表用.side-titleは縦書きのため、仕上げ明細では詳細度を上げて横書きを優先する。 */
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    letter-spacing: 0;
+    font-size: 14px;
+    padding: 4px;
+    vertical-align: middle;
+    min-width: 72px;
+    max-width: 72px;
+    white-space: normal;
+}
+
+.finishing-report-table .workdetails-select {
+    /* タブレットで横にはみ出さないよう、select表示は記号のみ、登録値はoption valueで保持する。 */
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    font-size: 12px;
+    font-weight: bold;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    text-align: center;
+    padding: 3px 16px 3px 3px;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+/* 作業内容の候補は作業名付き、閉じた欄は記号のみ。矢印・フォーカス枠・入力エラー枠はselectに残す。 */
+.finishing-report-table .workdetails-picker {
+    display: inline-grid;
+    width: 64px;
+    vertical-align: middle;
+    /* 親セルの縦書き・文字間隔を引き継がず、selectと記号を同じ横書き座標で重ねる。 */
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    letter-spacing: 0;
+}
+.finishing-report-table .workdetails-picker .workdetails-select {
+    grid-area: 1 / 1;
+    color: transparent !important;
+    /* 候補一覧は記号と作業名を左揃えにし、選択後の記号表示は専用spanで中央揃えを維持する。 */
+    text-align: left;
+}
+.finishing-report-table .workdetails-picker option {
+    color: #000;
+    background-color: #fff;
+    text-align: left;
+}
+.finishing-report-table .workdetails-selected-code {
+    grid-area: 1 / 1;
+    align-self: center;
+    z-index: 1;
+    padding: 3px 16px 3px 3px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none; /* 表示文字をタップしても背面のselectを操作できるようにする。 */
+}
+#Form.form-font-large .workdetails-selected-code {
+    font-size: 15px !important;
+}
+
+.workdetails-code-note {
+    /* 登録前にPDF帳票と同じ作業内容記号を確認できるよう、ボタン直上に注記として表示する。 */
+    margin: 12px 0 4px 0;
+    padding: 10px 14px;
+    background-color: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 6px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.finishing-report-table .preparation-side-title-header {
+    background-color: #d9edf7 !important;
+    color: #000000 !important;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.finishing-report-table .finishing-defect-cell {
+    padding: 6px;
+    background-color: #f8fbfb;
+}
+
+.finishing-report-table .finishing-defect-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(88px, 1fr));
+    gap: 6px;
+    align-items: stretch;
+}
+
+.finishing-report-table .finishing-defect-pair {
+    /* 不良項目と数量を1組の枠で囲み、どの数量がどの不良項目に対応するかを明確にする。 */
+    display: grid;
+    grid-template-rows: auto 34px auto 34px;
+    gap: 4px;
+    padding: 6px;
+    background-color: #ffffff;
+    border: 2px solid #b7d7d5;
+    border-radius: 6px;
+}
+
+.finishing-report-table .defect-pair-label {
+    /* 上段は不良項目、下段は数量として見分けられるよう小見出しを付ける。 */
+    padding: 2px 4px;
+    background-color: #e6f3f2;
+    color: #000000;
+    border-left: 4px solid #37a29B;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.finishing-report-table .defect-count-label {
+    background-color: #eef7ff;
+    border-left-color: #1f6fae;
+}
+
+.finishing-report-table .finishing-defect-pair select,
+.finishing-report-table .finishing-defect-pair input {
+    min-width: 0;
+    width: 100%;
+    height: 34px;
+    font-size: 12px;
+}
+
+.finishing-report-table .finishing-defect-pair select {
+    text-align: left;
+}
+
+.finishing-report-table .finishing-defect-pair input {
+    text-align: right;
+    font-weight: bold;
+}
+
+.finishing-report-table .conditional-required-error {
+    /* 条件付き必須で未入力の欄を赤字・赤枠で示し、登録前の入力漏れを見つけやすくする。 */
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+    color: #dc3545 !important;
+    font-weight: bold !important;
+}
+
+.input-required-error {
+    /* 通常必須項目と条件付き必須項目の入力漏れ表示を統一する。 */
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+    color: #dc3545 !important;
+    font-weight: bold !important;
+}
+
+.input-required-error::placeholder {
+    color: #dc3545 !important;
+    opacity: 1;
+}
+
+
+/* ==================================================
+   18. ④ 作業前準備
+================================================== */
+
+/* --------------------------------------------------
+   18-1. ④ 作業前準備：基本レイアウト
+-------------------------------------------------- */
+.preparation-table .preparation-header-row th {
+    background-color: #e9eef3;
+    color: #000000;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    height: 32px;
+}
+
+.preparation-table .preparation-side-title-header {
+    background-color: #d9edf7 !important;
+}
+
+.preparation-table .preparation-item-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.preparation-table .preparation-col-header {
+    background-color: #e9ecef !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.preparation-table .preparation-timing-header {
+    background-color: #f1fbfa !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+/* 左端：作業前準備 */
+.preparation-table .side-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+/* 業務G・作業者・確認者印 */
+.preparation-table .group-category {
+    background-color: #d9edf7;
+    font-weight: bold;
+}
+
+/* 通常行タイトル */
+.preparation-table .row-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+}
+
+/* 記入タイミング欄 */
+.preparation-table .timing-cell {
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 12px;
+}
+
+
+/* --------------------------------------------------
+   18-2. ④ 作業前準備：自動入力項目
+   対象：部品名・構成品番・構成品名・員数
+-------------------------------------------------- */
+.preparation-table th.row-title.auto-input-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+}
+
+.preparation-table th.row-title.auto-input-title .auto-input-label {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 8px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+}
+
+.preparation-table td.auto-input-cell {
+    background-color: #e9e9e9 !important;
+}
+
+.preparation-table td.auto-input-cell input.auto-input-field,
+.preparation-table input.auto-input-field,
+.preparation-table input.auto-input-field[readonly] {
+    background-color: #eeeeee !important;
+    border: 1px solid #b5b5b5 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.preparation-table input.auto-input-field::placeholder {
+    color: #888888 !important;
+    opacity: 1 !important;
+}
+
+.preparation-table td.auto-input-cell input.auto-input-field:focus,
+.preparation-table input.auto-input-field[readonly]:focus {
+    background-color: #eeeeee !important;
+    border-color: #b5b5b5 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* 自動入力の記入タイミング欄 */
+.preparation-table .auto-input-timing {
+    background-color: #e9e9e9 !important;
+    color: #333333 !important;
+    font-weight: normal !important;
+    text-align: left;
+    padding-left: 12px;
+    line-height: 1.6;
+}
+
+.preparation-table .auto-input-timing span {
+    color: #555555;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+/* --------------------------------------------------
+   18-3. 旧帳票互換：必要数量
+   ※ 現行の仕上げ日報では未使用だが、過去帳票の表示崩れ防止のため定義を残す
+-------------------------------------------------- */
+.preparation-table .required-issue-row {
+    background-color: #eeeeee !important;
+}
+
+.preparation-table .required-issue-title,
+.preparation-table th.row-title.required-issue-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: normal !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+}
+
+.preparation-table .required-issue-title span {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+}
+
+.preparation-table .required-issue-cell,
+.preparation-table td.required-issue-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+}
+
+.preparation-table .required-issue-input,
+.preparation-table input.required-issue-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: normal !important;
+    opacity: 1 !important;
+}
+
+.preparation-table input.required-issue-input[readonly] {
+    cursor: default;
+}
+
+.preparation-table .required-issue-timing,
+.preparation-table td.required-issue-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: normal !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+}
+
+
+/* --------------------------------------------------
+   18-4. 旧帳票互換：実績数量
+   ※ 現行の仕上げ日報では未使用だが、過去帳票の表示崩れ防止のため定義を残す
+-------------------------------------------------- */
+.preparation-table .issued-quantity-row {
+    background-color: #eef7ff;
+}
+
+.preparation-table .issued-quantity-title {
+    background-color: #7db7e8 !important;
+    color: #000000;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.preparation-table .issued-quantity-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.preparation-table .issued-quantity-cell {
+    background-color: #eef7ff !important;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.preparation-table .issued-quantity-input {
+    background-color: #ffffff;
+    border: 2px solid #1f6fae;
+    font-weight: bold;
+}
+
+.preparation-table .issued-quantity-input:focus {
+    border-color: #005fa3;
+    box-shadow: 0 0 0 0.2rem rgba(31, 111, 174, 0.25);
+    outline: none;
+}
+
+.preparation-table .issued-quantity-timing {
+    background-color: #eef7ff !important;
+    color: #1f6fae;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.preparation-table .issued-quantity-timing span {
+    font-size: 12px;
+    color: #cc0000;
+}
+
+
+/* ==================================================
+   19. 旧帳票互換：不良入力テーブル
+================================================== */
+
+/* --------------------------------------------------
+   19-1. 旧帳票互換：不良入力テーブル基本レイアウト
+-------------------------------------------------- */
+.assembly-defect-table .assembly-header-row th {
+    background-color: #e9eef3;
+    color: #000000;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    height: 32px;
+}
+
+.assembly-defect-table .assembly-side-title-header {
+    background-color: #d9edf7 !important;
+}
+
+.assembly-defect-table .assembly-item-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.assembly-defect-table .assembly-col-header {
+    background-color: #e9eef3 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.assembly-defect-table .assembly-timing-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.assembly-defect-table .assembly-side-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.assembly-defect-table .defect-type-title {
+    background-color: #cfe3ef !important;
+    color: #000000;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.assembly-defect-table .defect-label-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.assembly-defect-table .defect-code-row {
+    background-color: #ffffff;
+}
+
+.assembly-defect-table .defect-code-cell {
+    background-color: #ffffff;
+    padding: 6px;
+}
+
+.assembly-defect-table .code-select {
+    text-align: left;
+}
+
+.assembly-defect-table .defect-section-border-top th,
+.assembly-defect-table .defect-section-border-top td {
+    border-top: 3px solid #37a29B !important;
+}
+
+
+/* --------------------------------------------------
+   19-2. 旧帳票互換：不良数入力欄
+   ※ 計算使用項目のため青系で強調
+-------------------------------------------------- */
+.assembly-defect-table .defect-count-row {
+    background-color: #eef7ff;
+}
+
+.assembly-defect-table .defect-count-title,
+.assembly-defect-table .defect-count-row .defect-label-title {
+    background-color: #7db7e8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.assembly-defect-table .defect-count-title span,
+.assembly-defect-table .defect-count-row .defect-label-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.assembly-defect-table .defect-count-cell {
+    background-color: #eef7ff !important;
+    padding: 6px;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.assembly-defect-table .defect-count-input {
+    height: 32px;
+    background-color: #ffffff;
+    border: 2px solid #1f6fae !important;
+    border-radius: 4px;
+    color: #003b70;
+    text-align: center;
+    font-weight: bold;
+}
+
+.assembly-defect-table .defect-count-input:focus {
+    border-color: #005a9e !important;
+    box-shadow: 0 0 0 0.15rem rgba(31, 111, 174, 0.25) !important;
+    outline: none;
+}
+
+.assembly-defect-table .defect-count-input::placeholder {
+    color: #2b6f88;
+    font-weight: bold;
+    opacity: 0.75;
+}
+
+
+/* --------------------------------------------------
+   19-3. 旧帳票互換：説明欄・補助ラベル
+-------------------------------------------------- */
+.assembly-defect-table .defect-note-cell {
+    background-color: #f7fbff;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.assembly-defect-table .note-main {
+    margin-bottom: 6px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.assembly-defect-table .note-sub {
+    color: #444444;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.assembly-defect-table .label-help {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #7aaec4;
+    border-radius: 10px;
+    color: #2b6f88;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   20. ⑥ 作業終了後
+================================================== */
+
+/* --------------------------------------------------
+   20-1. ⑥ 作業終了後：基本レイアウト
+-------------------------------------------------- */
+.workcompletion-table .completion-side-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.workcompletion-table .completion-group-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-row-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.workcompletion-table .completion-column-label {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-timing-title {
+    background-color: #f1fbfa;
+    color: #000000;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-timing-cell {
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.workcompletion-table .completion-normal-cell,
+.workcompletion-table .completion-check-cell {
+    background-color: #ffffff;
+}
+
+.workcompletion-table .completion-blank-title {
+    background-color: #d9edf7;
+}
+
+.workcompletion-table .completion-item-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* --------------------------------------------------
+   20-2. 旧帳票互換：良品数量
+   ※ 現行の仕上げ日報では未使用だが、過去帳票の表示崩れ防止のため定義を残す
+-------------------------------------------------- */
+.workcompletion-table .completion-good-title,
+.workcompletion-table th.completion-good-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-good-title span,
+.workcompletion-table .completion-good-label {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.workcompletion-table .completion-good-cell,
+.workcompletion-table td.completion-good-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-good-input,
+.workcompletion-table input.completion-good-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.workcompletion-table input.completion-good-input[readonly] {
+    cursor: default !important;
+}
+
+.workcompletion-table .completion-good-input:focus,
+.workcompletion-table input.completion-good-input:focus {
+    border-color: #999999 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workcompletion-table .completion-good-timing,
+.workcompletion-table td.completion-good-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+
+/* --------------------------------------------------
+   20-3. ⑥ 作業終了後：③ 不良数
+   ※ 自動集計項目のため灰色で表示
+-------------------------------------------------- */
+.workcompletion-table .completion-defect-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-defect-title span {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.workcompletion-table .completion-defect-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-defect-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.workcompletion-table input.completion-defect-input[readonly] {
+    cursor: default !important;
+}
+
+.workcompletion-table .completion-defect-input:focus {
+    border-color: #999999 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workcompletion-table .completion-defect-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+
+/* --------------------------------------------------
+   20-4. ⑥ 作業終了後：④ 残数
+   ※ 計算使用項目として青系で強調
+-------------------------------------------------- */
+.workcompletion-table .completion-remaining-title {
+    background-color: #7db7e8 !important;
+    color: #000000;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.workcompletion-table .completion-remaining-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 10px;
+}
+
+.workcompletion-table .completion-remaining-cell {
+    background-color: #eef7ff !important;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.workcompletion-table .completion-remaining-input {
+    background-color: #ffffff;
+    border: 2px solid #1f6fae;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-remaining-timing {
+    background-color: #eef7ff !important;
+    color: #1f6fae;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+
+/* --------------------------------------------------
+   20-5. ⑥ 作業終了後：⑤ 数量確認
+   ※ 自動照合項目のため灰色で表示
+-------------------------------------------------- */
+.workcompletion-table .completion-total-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-total-title span {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.workcompletion-table .completion-total-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-total-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.workcompletion-table input.completion-total-input[readonly] {
+    cursor: default !important;
+}
+
+.workcompletion-table .completion-total-input:focus {
+    border-color: #999999 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workcompletion-table .completion-total-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+
+/* --------------------------------------------------
+   20-6. ⑥ 作業終了後：数量確認判定
+-------------------------------------------------- */
+.workcompletion-table .completion-check-input {
+    text-align: center !important;
+    font-weight: bold !important;
+}
+
+/* OK：緑 */
+.workcompletion-table .completion-check-input.check-ok {
+    background-color: #d9ead3 !important;
+    color: #006100 !important;
+    border: 2px solid #6aa84f !important;
+    font-weight: bold !important;
+    text-align: center !important;
+}
+
+/* NG：赤 */
+.workcompletion-table .completion-check-input.check-ng {
+    background-color: #f4cccc !important;
+    color: #990000 !important;
+    border: 2px solid #cc0000 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+}
+
+
+/* --------------------------------------------------
+   20-7. ⑥ 作業終了後：補足文字・フォーカス
+-------------------------------------------------- */
+.workcompletion-table .timing-blue {
+    color: #1f6fae;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.workcompletion-table .timing-red {
+    color: #cc0000;
+    font-size: 12px;
+}
+
+.workcompletion-table input:focus,
+.workcompletion-table select:focus {
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.15rem rgba(55, 162, 155, 0.25);
+    outline: none;
+}
+
+
+/* ==================================================
+   21. ⑦ 初物・終物確認
+================================================== */
+
+/* --------------------------------------------------
+   21-1. ⑦ 初物・終物確認：帳票テーブル
+-------------------------------------------------- */
+.final-inspection-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.final-inspection-table {
+    width: 100%;
+    min-width: 1500px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+}
+
+.final-inspection-table th,
+.final-inspection-table td {
+    border: 1px solid #333333;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* 列幅 */
+.final-inspection-table .col-check-no {
+    width: 50px;
+}
+
+.final-inspection-table .col-check-item {
+    width: 130px;
+}
+
+.final-inspection-table .col-check-content {
+    width: 260px;
+}
+
+.final-inspection-table .col-check-method {
+    width: 90px;
+}
+
+.final-inspection-table .col-check-result {
+    width: 95px;
+}
+
+.final-inspection-table .col-check-worker {
+    width: 150px;
+}
+
+.final-inspection-table .col-check-checker {
+    width: 150px;
+}
+
+/* 見出し */
+.final-inspection-table .final-inspection-header-row th {
+    background-color: #e6f3f8;
+    color: #000000;
+    font-weight: bold;
+    height: 34px;
+}
+
+/* 初物確認・終物確認の大見出し */
+.final-inspection-table .inspection-main-header {
+    background-color: #d9edf7 !important;
+    font-weight: bold;
+}
+
+/* No */
+.final-inspection-table .inspection-no {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+/* 確認項目 */
+.final-inspection-table .inspection-item {
+    background-color: #d9edf7;
+    font-weight: bold;
+}
+
+/* 確認内容 */
+.final-inspection-table .inspection-content {
+    background-color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 12px;
+    white-space: normal;
+}
+
+/* 確認方法 */
+.final-inspection-table .inspection-method {
+    background-color: #f1fbfa;
+    font-weight: bold;
+}
+
+/* 確認欄 */
+.final-inspection-table .inspection-check-cell {
+    background-color: #eef7ff;
+}
+
+/* 入力欄共通 */
+.final-inspection-table .table-input {
+    width: 100%;
+    height: 34px;
+    padding: 4px 6px;
+    font-size: 13px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* 入力中 */
+.final-inspection-table input:focus,
+.final-inspection-table select:focus {
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.15rem rgba(55, 162, 155, 0.25);
+    outline: none;
+}
+
+
+/* --------------------------------------------------
+   21-2. ⑦ 初物・終物確認：備考欄
+-------------------------------------------------- */
+.final-remarks-area {
+    margin-top: 18px;
+}
+
+.final-remarks-area input {
+    height: 34px;
+}
+
+
+/* --------------------------------------------------
+   21-3. ⑦ 初物・終物確認：注意書き
+-------------------------------------------------- */
+.final-inspection-note-area {
+    width: 100%;
+    margin: -15px 0 30px 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.final-inspection-note-box {
+    width: 620px;
+    padding: 10px 18px;
+    background-color: #ffffff;
+    border: 2px solid #333333;
+    border-radius: 12px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.final-inspection-point-note {
+    margin-left: auto;
+    padding-top: 10px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* 月次仕上げ実績表。既存フォーム・一覧へ影響しないようanalysis配下だけに適用する。 */
+.analysis-body {
+    font-family: Arial, "Yu Gothic", Meiryo, sans-serif;
+}
+
+.analysis-page {
+    padding: 0 24px;
+}
+
+/* Analysisのタイトル帯・記号は仕上げ日報一覧と同じlist-page-titleを使用する。 */
+.analysis-body header ul {
+    flex-wrap: wrap;
+    padding-bottom: 5px;
+}
+
+/* 月選択・前後月ボタンは狭い画面で折り返し、操作領域が画面外へはみ出すことを防ぐ。 */
+.analysis-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.analysis-toolbar input {
+    padding: 6px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.analysis-button {
+    display: inline-block;
+    background: #287f78;
+    color: white;
+    border: 1px solid #287f78;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.analysis-button:hover {
+    background: #1b655f;
+    color: white;
+}
+
+.analysis-source {
+    color: #555;
+    font-size: 12px;
+    margin: 0 0 10px;
+}
+
+/* DB取得失敗は赤系の背景で強調し、正常な「実績なし」表示と見分けられるようにする。 */
+.analysis-error {
+    padding: 16px;
+    color: #a21d26;
+    background: #ffe9eb;
+}
+
+.analysis-empty {
+    padding: 24px 0;
+}
+
+/* 仕上げ実績の数量・集計順はそのままに、参照元の月選択バーと表の外観を揃える。 */
+.analysis-page .analysis-toolbar {
+    gap: 8px;
+    padding: 10px 12px;
+    margin: 12px 0;
+    background: #eef7f6;
+    border-left: 6px solid #37a29b;
+}
+
+.analysis-page .analysis-toolbar label {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.analysis-page .analysis-toolbar input {
+    width: 170px;
+    height: 38px;
+    box-sizing: border-box;
+    background: #fff;
+    border-color: #ccc;
+}
+
+.analysis-page .analysis-toolbar .analysis-button {
+    height: 38px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #007bff;
+    border-color: #007bff;
+    font-weight: bold;
+}
+
+.analysis-page .analysis-toolbar a.analysis-button {
+    width: 42px;
+    background: #879198;
+    border-color: #879198;
+}
+
+.analysis-page .analysis-toolbar strong {
+    margin-left: 8px;
+}
+
+.finishing-analysis-page .analysis-scope {
+    margin-left: auto;
+    font-size: 12px;
+    color: #53645f;
+}
+
+.finishing-analysis-page .analysis-table-wrap {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 180px);
+    border: 2px solid #8fa5ad;
+    background: #fff;
+    scrollbar-gutter: stable;
+}
+
+.finishing-analysis-page .analysis-table {
+    font-size: 13px;
+    min-width: 100%;
+}
+
+.finishing-analysis-page .analysis-table th, .finishing-analysis-page .analysis-table td {
+    height: 36px;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border-color: #ccc;
+    background: #f2f8f5;
+}
+
+.finishing-analysis-page .analysis-table thead th {
+    background: #e6f3f8;
+    border-bottom: 4px solid #287f78;
+}
+
+.finishing-analysis-page .analysis-table tbody .analysis-fixed[rowspan] {
+    background: #fff;
+    text-align: center;
+    font-weight: bold;
+}
+
+.finishing-analysis-page .analysis-table tbody:nth-of-type(even) .analysis-fixed[rowspan] {
+    background: #f4f7f8;
+}
+
+/* dailyMoldingWorkGと同じ横幅構成：固定列合計596px、日付56px、累計76px。
+   仕上げ固有の列は維持し、最後の指標列で固定列全体の幅を揃える。 */
+.finishing-analysis-page .analysis-table .ac-metric {
+    width: 106px;
+    min-width: 106px;
+    max-width: 106px;
+    text-align: left;
+    border-right: 3px solid #8fa5ad;
+}
+
+.finishing-analysis-page .analysis-table .analysis-day {
+    width: 56px;
+    min-width: 56px;
+    max-width: 56px;
+    padding: 4px 5px;
+}
+
+.finishing-analysis-page .analysis-table .is-saturday {
+    background: #eaf4fc;
+}
+
+.finishing-analysis-page .analysis-table .is-sunday {
+    background: #fcecec;
+}
+
+.finishing-analysis-page .analysis-table thead .is-saturday {
+    color: #075ea8;
+}
+
+.finishing-analysis-page .analysis-table thead .is-sunday {
+    color: #b42318;
+}
+
+.finishing-analysis-page .analysis-table .is-today {
+    background: #dff3ed;
+}
+
+.finishing-analysis-page .analysis-table .analysis-total {
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    background: #fff4d6;
+    border-left: 2px solid #c8a958;
+}
+
+.finishing-analysis-page .analysis-table tbody + tbody tr:first-child > * {
+    border-top: 2px solid #9dafb5;
+}
+
+@media (max-width: 800px) {
+    .analysis-page {
+        padding: 0 12px;
+    }
+
+}
+
+/* dailyMoldingWorkGと同じ端末幅・最大高さ。少件数時は内容に合わせて縮む。 */
+@media screen and (max-width: 900px) {
+    .finishing-analysis-page .analysis-table-wrap {
+        max-height: calc(100vh - 170px);
+    }
+
+}
+
+/* 表内だけで縦横スクロールする。固定列はタブレットでも同じ幅と横並びを維持する。 */
+.analysis-table-wrap {
+    overflow: auto;
+    height: calc(100vh - 220px);
+    border: 1px solid #8b9c96;
+    position: relative;
+}
+
+.analysis-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    width: max-content;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.analysis-table th, .analysis-table td {
+    padding: 7px 4px;
+    height: 35px;
+    border-right: 1px solid #c3d0c8;
+    border-bottom: 1px solid #c3d0c8;
+    background: #eef6ef;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.analysis-table th {
+    text-align: center;
+    white-space: pre-line;
+}
+
+.analysis-table td {
+    text-align: right;
+}
+
+/* 見出し・左固定列・累計列が交差するセルは重なり順を上げ、スクロール時の文字重複を防ぐ。 */
+.analysis-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    border-bottom: 2px solid #577a67;
+}
+
+.analysis-table .analysis-fixed {
+    position: sticky;
+    z-index: 2;
+    background: #e6f0e8;
+}
+
+.analysis-table thead .analysis-fixed {
+    z-index: 6;
+}
+
+/* leftは直前までの固定列幅の合計。列幅を変更する場合は後続列のleftも合わせて調整する。 */
+.analysis-table .ac-part {
+    left: 0;
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    text-align: left;
+}
+
+.analysis-table .ac-cost {
+    left: 140px;
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+}
+
+.analysis-table .ac-target {
+    left: 192px;
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+}
+
+.analysis-table .ac-hourly {
+    left: 244px;
+    width: 58px;
+    min-width: 58px;
+    max-width: 58px;
+}
+
+.analysis-table .ac-work {
+    left: 302px;
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    text-align: left;
+}
+
+.analysis-table .ac-shift {
+    left: 362px;
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+    text-align: center;
+}
+
+.analysis-table .ac-worker {
+    left: 414px;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    text-align: left;
+}
+
+.analysis-table .ac-metric {
+    left: 490px;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    border-right: 3px solid #577a67;
+}
+
+.analysis-table .analysis-day {
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+}
+
+/* 土日は見出しも数値も同色。当日は休日色より優先し左右線でも位置を示す。 */
+.analysis-table .is-saturday {
+    background: #e3efff;
+}
+
+.analysis-table .is-sunday {
+    background: #ffe8eb;
+}
+
+.analysis-table .is-today {
+    background: #d4edce;
+    border-left: 2px solid #4c8755;
+    border-right: 2px solid #4c8755;
+}
+
+.analysis-table .analysis-total {
+    position: sticky;
+    right: 0;
+    z-index: 3;
+    width: 88px;
+    min-width: 88px;
+    max-width: 88px;
+    background: #fff4c4;
+    border-left: 2px solid #9b8d47;
+    font-weight: bold;
+}
+
+.analysis-table thead .analysis-total {
+    z-index: 7;
+}
+
+/* 品番・作業内容・勤務・担当者グループの境界を太線で区切る。不良がある数値だけ赤字にする。 */
+.analysis-table tbody + tbody tr:first-child > * {
+    border-top: 3px solid #577a67;
+}
+
+/* 工程比較は月次表と異なる列構成。狭い端末でも列を潰さず横スクロールで操作する。 */
+.analysis-tabs {
+    display: flex;
+    gap: 20px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid #ccd6d3;
+}
+
+.analysis-tabs a {
+    color: #56635f;
+    padding: 10px 2px;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+}
+
+.analysis-tabs a[aria-current="page"] {
+    color: #176d65;
+    border-bottom-color: #23867c;
+    font-weight: bold;
+}
+
+.analysis-tabs a:focus-visible, .process-conditions summary:focus-visible {
+    outline: 2px solid #23867c;
+    outline-offset: 3px;
+}
+
+/* 成形側にも共通analysis-toolbarを適用し、仕上げ側と高さ・余白・配色を一致させる。 */
+.process-conditions {
+    margin: 0 0 14px;
+    color: #57615e;
+    font-size: 13px;
+}
+
+.process-conditions summary {
+    cursor: pointer;
+    padding: 6px 0;
+    width: fit-content;
+}
+
+.process-conditions p {
+    line-height: 1.65;
+    margin: 6px 0;
+}
+
+.process-page .analysis-table-wrap {
+    border-color: #d5dedb;
+    border-radius: 6px;
+}
+
+.process-defect-table {
+    min-width: 1190px;
+    width: 100%;
+    font-size: 13px;
+}
+
+.process-defect-table th, .process-defect-table td {
+    min-width: 95px;
+    white-space: normal;
+    padding: 12px 10px;
+    box-sizing: border-box;
+    border-color: #e0e6e3;
+}
+
+.process-defect-table tbody td {
+    background: white;
+    height: 52px;
+}
+
+.process-defect-table tbody tr:nth-child(even) td {
+    background: #f7f9f8;
+}
+
+.process-defect-table tbody tr:hover td {
+    background: #eef5f3;
+}
+
+.process-defect-table thead th {
+    background: #f0f3f2;
+    color: #384841;
+    height: 64px;
+    border-bottom: 2px solid #b9c8c2;
+}
+
+/* 工程ごとの配色と境界線。率の列は太字にし、数量との差を明確にする。 */
+.process-defect-table thead th:nth-child(n+4):nth-child(-n+6) {
+    background: #e5effb;
+    color: #265783;
+    border-top: 3px solid #5488b5;
+}
+
+.process-defect-table thead th:nth-child(n+7):nth-child(-n+9) {
+    background: #e5f3ee;
+    color: #23634c;
+    border-top: 3px solid #479578;
+}
+
+.process-defect-table thead th:nth-child(10) {
+    background: #fff3cf;
+    color: #675419;
+    border-top: 3px solid #b39a48;
+}
+
+.process-defect-table tr > :nth-child(4), .process-defect-table tr > :nth-child(7), .process-defect-table tr > :nth-child(10) {
+    border-left: 2px solid #c8d4ce;
+}
+
+.process-defect-table tbody td:nth-child(6), .process-defect-table tbody td:nth-child(9), .process-defect-table tbody td:nth-child(10) {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.process-defect-table tbody td:nth-child(10) {
+    background: #fffaf0;
+}
+
+.process-defect-table tr > :nth-child(-n+3) {
+    text-align: left;
+}
+
+.process-defect-table tr > :nth-child(2) {
+    font-weight: bold;
+}
+
+.process-defect-table tr > :last-child {
+    width: 132px;
+    text-align: center;
+}
+
+.process-status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* 照合済み・未検査・照合できない状態を区別する。数量0と未照合は同じ意味ではない。 */
+.process-status.is-matched {
+    background: #e5f2eb;
+    color: #286043;
+}
+
+.process-status.is-pending {
+    background: #edf0f2;
+    color: #59646c;
+}
+
+.process-status.is-unmatched {
+    background: #fff0df;
+    color: #855215;
+}
+
+/* 不良ありは赤字、未設定・計算不能は淡色とし、入力値0とは別の状態として示す。 */
+.analysis-warning {
+    color: #b51f32;
+    font-weight: bold;
+}
+
+.analysis-missing {
+    color: #788279;
+    font-weight: normal;
+}
+
+/* 狭いスマートフォンでは固定列同士の重なりを避け、列の横並びを保ったまま全体をスクロールする。 */
+@media (max-width: 699px) {
+    .analysis-table .analysis-fixed {
+        position: static;
+    }
+
+    .analysis-table thead .analysis-fixed {
+        position: sticky;
+        left: auto;
+    }
+
+    .analysis-table .analysis-total {
+        position: static;
+    }
+
+    .analysis-table thead .analysis-total {
+        position: sticky;
+        right: auto;
+    }
+
+}
+
+
+/* 仕上げ分析だけに適用。期間操作と個別条件を同じ帯へ置き、狭い画面は項目単位で折り返す。 */
+.finishing-analysis-page .analysis-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+}
+.finishing-analysis-page .analysis-filters label { display: flex; flex-direction: column; gap: 4px; }
+.finishing-analysis-page .analysis-filters select {
+    width: 170px;
+    height: 38px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+}
+/* 品番→担当者→作業内容→勤務→基準値→指標。既存の列幅・合計幅を維持して固定位置を合わせる。 */
+.finishing-analysis-page .ac-worker { left: 140px; }
+.finishing-analysis-page .ac-work { left: 216px; }
+.finishing-analysis-page .ac-shift { left: 276px; }
+.finishing-analysis-page .ac-cost { left: 328px; }
+.finishing-analysis-page .ac-target { left: 380px; }
+.finishing-analysis-page .ac-hourly { left: 432px; }
+/* 結合セルの下線は通常幅とし、グループ先頭の上線を指標・日付・合計まで共通で描く。 */
+.finishing-analysis-page .analysis-table tbody tr:first-child > * { border-top: 2px solid #9dafb5; }
+.finishing-analysis-page .analysis-table tbody[hidden] { display: none; }
+
+/* 工程比較専用。月次実績と同じ年月操作帯の中で右寄せし、項目単位で折り返す。 */
+.process-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 0;
+}
+.process-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: bold; }
+.process-controls select { width: 170px; height: 38px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; background: white; font: inherit; }
+/* 並べ替えも検索項目と同じ170px幅に揃え、操作欄の高さを38pxに統一する。 */
+.process-controls #processSort { width: 170px; }
+.process-counts { padding: 8px 0; font-weight: bold; }
+.process-detail-button { border: 1px solid #287f78; background: white; color: #176d65; border-radius: 4px; padding: 7px; cursor: pointer; }
+.process-page .process-defect-table { min-width: 1360px; }
+.process-page .process-defect-table tr[hidden] { display: none; }
+/* 内訳は元実績を読取専用で展開する。親一覧の列番号による装飾を内訳へ持ち込まない。 */
+.process-page .process-detail-row > td { text-align: left; background: #f0f6f4; padding: 16px; }
+.process-detail-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.process-page .process-detail-table th, .process-page .process-detail-table td { position: static; min-width: 0; width: auto; height: auto; background: white; color: #253c32; font-size: 13px; font-weight: normal; border: 1px solid #ccd8d2; padding: 6px; }
+.process-page .process-detail-table th { background: #e5efea; font-weight: bold; }
+.process-detail-title { margin: 0 0 10px; font-weight: bold; }
